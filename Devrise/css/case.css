@@ -1,0 +1,110 @@
+/* =========================================================
+   DevRise — páginas de estudo de caso (projeto-*.html)
+   Usa também as classes .tag, .card-tech e .cover de projetos.css
+   ========================================================= */
+
+.case-hero { padding: 56px 0 36px; }
+
+.breadcrumb {
+  font-size: 13px;
+  color: var(--text-soft);
+  margin-bottom: 22px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.breadcrumb a { color: var(--text-muted); text-decoration: none; }
+.breadcrumb a:hover { color: var(--purple-light); }
+.breadcrumb [aria-current] { color: #fff; }
+
+.case-hero h1 { font-size: clamp(36px, 6vw, 58px); margin: 14px 0 14px; }
+.case-lead { color: var(--text-muted); font-size: 18px; max-width: 720px; margin-bottom: 20px; }
+
+.case-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+
+.case-cover {
+  aspect-ratio: 16 / 7;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 56px;
+}
+.case-cover i { font-size: 72px; }
+.case-cover span { font-size: clamp(24px, 4vw, 40px); }
+
+img.case-cover { width: 100%; height: auto; object-fit: cover; }
+
+.case-grid {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 48px;
+  align-items: start;
+}
+
+.case-main section { margin-bottom: 48px; }
+.case-main h2 { font-size: clamp(24px, 3vw, 30px); margin-bottom: 14px; }
+.case-main p { color: var(--text-muted); font-size: 16px; line-height: 1.8; }
+.case-main strong { color: #e2e8f0; }
+
+.feature-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.feature-list li {
+  display: flex;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.feature-list li > i {
+  width: 40px; height: 40px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: var(--gradient);
+  display: grid; place-items: center;
+  font-size: 16px;
+}
+
+.feature-list h3 { font-size: 15px; margin-bottom: 4px; }
+.case-main .feature-list p { font-size: 14px; line-height: 1.6; }
+
+.case-side {
+  position: sticky;
+  top: calc(var(--nav-height) + 24px);
+  padding: 22px;
+  border-radius: 18px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-accent);
+}
+
+.case-side dl { display: flex; flex-direction: column; gap: 14px; }
+.case-side dt { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-soft); }
+.case-side dd { font-size: 15px; font-weight: 600; }
+
+.case-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 32px 0 100px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 900px) {
+  .case-grid { grid-template-columns: 1fr; gap: 24px; }
+  .case-side { position: static; order: -1; }
+  .case-side dl { display: grid; grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .case-hero { padding: 36px 0 24px; }
+  .case-cover { aspect-ratio: 16 / 10; margin-bottom: 36px; }
+  .feature-list { grid-template-columns: 1fr; }
+  .case-nav .btn, .case-actions .btn { width: 100%; }
+}

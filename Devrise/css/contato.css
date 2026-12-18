@@ -1,0 +1,163 @@
+/* =========================================================
+   DevRise — página de contato (contato.html)
+   ========================================================= */
+
+.contato { padding: 70px 0 100px; }
+
+.contato h1 { font-size: clamp(34px, 5vw, 48px); margin-bottom: 10px; }
+
+.contato-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* ===================== CANAIS ===================== */
+.info-contato { display: flex; flex-direction: column; gap: 14px; }
+
+.info-contato .item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+a.item:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-accent);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.2);
+}
+
+.info-contato .item > i {
+  font-size: 18px;
+  color: var(--purple-light);
+  background: rgba(168, 85, 247, 0.12);
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  display: grid; place-items: center;
+  flex-shrink: 0;
+}
+
+.info-contato h3 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.info-contato p { font-size: 14px; color: var(--text-muted); }
+
+.redes-mini { display: flex; gap: 10px; margin-top: 6px; }
+.redes-mini a {
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  display: grid; place-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: #e5e7eb;
+  font-size: 20px;
+  text-decoration: none;
+  transition: 0.25s;
+}
+.redes-mini a:hover { border-color: var(--border-accent); color: var(--purple-light); transform: translateY(-3px); }
+
+/* ===================== FORMULÁRIO ===================== */
+.formulario {
+  background: rgba(20, 20, 55, 0.4);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 32px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.form-title { font-size: 22px; margin-bottom: 6px; }
+.form-note { font-size: 13px; color: var(--text-soft); margin-bottom: 22px; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+
+.form-group label { font-size: 13px; font-weight: 600; color: #d1d5db; }
+.form-group label span { color: var(--purple-light); }
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+  width: 100%;
+  background: rgba(8, 8, 28, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 13px 15px;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.formulario select { appearance: none; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, #a1a1b5 50%), linear-gradient(135deg, #a1a1b5 50%, transparent 50%);
+  background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.formulario select option { background: #0d0d22; }
+
+.formulario textarea { resize: vertical; min-height: 130px; }
+
+.formulario ::placeholder { color: #6b6b85; }
+
+.formulario input:focus,
+.formulario select:focus,
+.formulario textarea:focus {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25);
+}
+
+.formulario .erro-field { border-color: #ef4444; }
+
+.form-meta { display: flex; justify-content: space-between; gap: 10px; }
+.erro { font-size: 12px; color: #f87171; min-height: 16px; }
+.contador { font-size: 12px; color: var(--text-soft); margin-left: auto; }
+
+.form-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+.form-actions .btn { width: 100%; }
+
+.btn-whats {
+  background: rgba(37, 211, 102, 0.12);
+  border-color: rgba(37, 211, 102, 0.4);
+  color: #4ade80;
+}
+.btn-whats:hover { background: rgba(37, 211, 102, 0.2); transform: translateY(-2px); }
+
+.form-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #34d399;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  margin-top: 14px;
+}
+.form-success[hidden] { display: none; }
+
+/* ===================== RESPONSIVO ===================== */
+@media (max-width: 900px) {
+  .contato { padding: 44px 0 70px; }
+  .contato-grid { grid-template-columns: 1fr; }
+  .formulario { order: -1; padding: 24px 20px; }
+}
+
+@media (max-width: 600px) {
+  .form-row, .form-actions { grid-template-columns: 1fr; }
+}
+
+.form-success.erro-envio {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #f87171;
+}

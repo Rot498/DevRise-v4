@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lenda da Mata — Estudo de caso | DevRise</title>
+  <meta name="description" content="Estudo de caso do Lenda da Mata, RPG por turnos para navegador inspirado no folclore brasileiro, feito com HTML, CSS e JavaScript.">
+  <meta name="author" content="Robert Oliveira">
+  <meta name="theme-color" content="#05050f">
+
+  <!-- Compartilhamento (WhatsApp, LinkedIn, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="DevRise">
+  <meta property="og:title" content="Lenda da Mata — Estudo de caso | DevRise">
+  <meta property="og:description" content="Estudo de caso do Lenda da Mata, RPG por turnos para navegador inspirado no folclore brasileiro, feito com HTML, CSS e JavaScript.">
+  <meta property="og:image" content="img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="shortcut icon" href="img/favicon.ico">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/projetos.css">
+  <link rel="stylesheet" href="css/case.css">
+</head>
+<body>
+<!-- Ícones: Font Awesome Free (https://fontawesome.com) — licença CC BY 4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true"><symbol id="i-arrow-left" viewBox="0 0 512 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 480 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-370.7 0 105.4-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 512 512"><path fill="currentColor" d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol><symbol id="i-bars" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></symbol><symbol id="i-bolt" viewBox="0 0 448 512"><path fill="currentColor" d="M338.8-9.9c11.9 8.6 16.3 24.2 10.9 37.8L271.3 224 416 224c13.5 0 25.5 8.4 30.1 21.1s.7 26.9-9.6 35.5l-288 240c-11.3 9.4-27.4 9.9-39.3 1.3s-16.3-24.2-10.9-37.8L176.7 288 32 288c-13.5 0-25.5-8.4-30.1-21.1s-.7-26.9 9.6-35.5l288-240c11.3-9.4 27.4-9.9 39.3-1.3z"/></symbol><symbol id="i-cog" viewBox="0 0 512 512"><path fill="currentColor" d="M195.1 9.5C198.1-5.3 211.2-16 226.4-16l59.8 0c15.2 0 28.3 10.7 31.3 25.5L332 79.5c14.1 6 27.3 13.7 39.3 22.8l67.8-22.5c14.4-4.8 30.2 1.2 37.8 14.4l29.9 51.8c7.6 13.2 4.9 29.8-6.5 39.9L447 233.3c.9 7.4 1.3 15 1.3 22.7s-.5 15.3-1.3 22.7l53.4 47.5c11.4 10.1 14 26.8 6.5 39.9l-29.9 51.8c-7.6 13.1-23.4 19.2-37.8 14.4l-67.8-22.5c-12.1 9.1-25.3 16.7-39.3 22.8l-14.4 69.9c-3.1 14.9-16.2 25.5-31.3 25.5l-59.8 0c-15.2 0-28.3-10.7-31.3-25.5l-14.4-69.9c-14.1-6-27.2-13.7-39.3-22.8L73.5 432.3c-14.4 4.8-30.2-1.2-37.8-14.4L5.8 366.1c-7.6-13.2-4.9-29.8 6.5-39.9l53.4-47.5c-.9-7.4-1.3-15-1.3-22.7s.5-15.3 1.3-22.7L12.3 185.8c-11.4-10.1-14-26.8-6.5-39.9L35.7 94.1c7.6-13.2 23.4-19.2 37.8-14.4l67.8 22.5c12.1-9.1 25.3-16.7 39.3-22.8L195.1 9.5zM256.3 336a80 80 0 1 0 -.6-160 80 80 0 1 0 .6 160z"/></symbol><symbol id="i-envelope" viewBox="0 0 512 512"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></symbol><symbol id="i-fire" viewBox="0 0 448 512"><path fill="currentColor" d="M160.5-26.4c9.3-7.8 23-7.5 31.9 .9 12.3 11.6 23.3 24.4 33.9 37.4 13.5 16.5 29.7 38.3 45.3 64.2 5.2-6.8 10-12.8 14.2-17.9 1.1-1.3 2.2-2.7 3.3-4.1 7.9-9.8 17.7-22.1 30.8-22.1 13.4 0 22.8 11.9 30.8 22.1 1.3 1.7 2.6 3.3 3.9 4.8 10.3 12.4 24 30.3 37.7 52.4 27.2 43.9 55.6 106.4 55.6 176.6 0 123.7-100.3 224-224 224S0 411.7 0 288c0-91.1 41.1-170 80.5-225 19.9-27.7 39.7-49.9 54.6-65.1 8.2-8.4 16.5-16.7 25.5-24.2zM225.7 416c25.3 0 47.7-7 68.8-21 42.1-29.4 53.4-88.2 28.1-134.4-4.5-9-16-9.6-22.5-2l-25.2 29.3c-6.6 7.6-18.5 7.4-24.7-.5-17.3-22.1-49.1-62.4-65.3-83-5.4-6.9-15.2-8-21.5-1.9-18.3 17.8-51.5 56.8-51.5 104.3 0 68.6 50.6 109.2 113.7 109.2z"/></symbol><symbol id="i-floppy-disk" viewBox="0 0 448 512"><path fill="currentColor" d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-242.7c0-17-6.7-33.3-18.7-45.3L352 50.7C340 38.7 323.7 32 306.7 32L64 32zm32 96c0-17.7 14.3-32 32-32l160 0c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32l-160 0c-17.7 0-32-14.3-32-32l0-64zM224 288a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></symbol><symbol id="i-folder" viewBox="0 0 512 512"><path fill="currentColor" d="M64 448l384 0c35.3 0 64-28.7 64-64l0-240c0-35.3-28.7-64-64-64L298.7 80c-6.9 0-13.7-2.2-19.2-6.4L241.1 44.8C230 36.5 216.5 32 202.7 32L64 32C28.7 32 0 60.7 0 96L0 384c0 35.3 28.7 64 64 64z"/></symbol><symbol id="i-gamepad" viewBox="0 0 640 512"><path fill="currentColor" d="M448 64c106 0 192 86 192 192S554 448 448 448l-256 0C86 448 0 362 0 256S86 64 192 64l256 0zM192 176c-13.3 0-24 10.7-24 24l0 32-32 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l32 0 0 32c0 13.3 10.7 24 24 24s24-10.7 24-24l0-32 32 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-32 0 0-32c0-13.3-10.7-24-24-24zm240 96a32 32 0 1 0 0 64 32 32 0 1 0 0-64zm64-96a32 32 0 1 0 0 64 32 32 0 1 0 0-64z"/></symbol><symbol id="i-github" viewBox="0 0 512 512"><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></symbol><symbol id="i-home" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272l16 0 0 176c0 35.3 28.7 64 64 64l288 0c35.3 0 64-28.7 64-64l0-176 16 0c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1l-224-208zM240 320l32 0c26.5 0 48 21.5 48 48l0 96-128 0 0-96c0-26.5 21.5-48 48-48z"/></symbol><symbol id="i-instagram" viewBox="0 0 448 512"><path fill="currentColor" d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></symbol><symbol id="i-khanda" viewBox="0 0 512 512"><path fill="currentColor" d="M240.7 8c8.9-7.4 21.8-7.4 30.7 0l37.8 31.5c8.7 7.3 11.1 19.6 6 29.6-1.2 2.4-2.8 5.5-4.6 9.2 34.2 19.2 57.3 55.8 57.3 97.8s-23.1 78.6-57.3 97.8c1.8 3.7 3.3 6.8 4.6 9.2 5.1 10 2.7 22.3-6 29.6l-37.2 31 0 19.8c22.9-15.7 48.4-33.3 76.7-52.7 42.8-29.4 68.4-78 68.4-130l0-11.1c0-23.9-7.1-47.3-20.4-67.2-5.1-7.7-4.6-17.8 1.7-24.6 6.6-7.1 17.2-8.1 25.2-2.8 27.5 18.1 89.4 67.5 89.4 149.1 0 46.5-20.2 88.6-41.8 120.4-21.6 32-45.6 55-55.3 63.8-7.8 7.1-19 7.9-27.6 3l-70.8-40.3-32.7 22.5 45.5 31.3c1.8-.4 3.7-.7 5.7-.7 13.3 0 24 10.7 24 24s-10.7 24-24 24c-12.2 0-22.3-9.1-23.8-21l-40.2-27.6 0 28.9c9.6 5.5 16 15.9 16 27.7 0 17.7-14.3 32-32 32s-32-14.3-32-32c0-11.8 6.4-22.2 16-27.7l0-28.1-40.3 27.7c-1.8 11.4-11.8 20.1-23.7 20.1-13.3 0-24-10.7-24-24s10.7-24 24-24c2.2 0 4.4 .3 6.5 .9l45.8-31.5-32.7-22.5-70.8 40.3c-8.7 4.9-19.8 4.1-27.6-3-9.7-8.8-33.7-31.9-55.3-63.8-21.5-31.8-41.8-73.9-41.8-120.4 0-81.7 61.9-131.1 89.4-149.1 8.1-5.3 18.6-4.3 25.2 2.8 6.4 6.9 6.8 17 1.7 24.6-13.3 19.9-20.4 43.3-20.4 67.2l0 11.1c0 51.9 25.6 100.6 68.4 130 28.4 19.6 53.7 36.9 75.6 52l0-19.1-37.2-31c-8.7-7.3-11.1-19.6-6-29.6 1.2-2.4 2.8-5.5 4.6-9.2-34.2-19.2-57.3-55.8-57.3-97.8s23.1-78.6 57.3-97.8c-1.8-3.7-3.3-6.8-4.6-9.2-5.1-10-2.7-22.3 6-29.6L240.7 8zM220.3 122.9c-17 11.5-28.2 31-28.2 53.1s11.2 41.6 28.2 53.1c6.8-19.2 11.8-38.4 11.8-53.1s-4.9-33.9-11.8-53.1zm71.5 106.2c17-11.5 28.2-31 28.2-53.1s-11.2-41.6-28.2-53.1c-6.8 19.2-11.8 38.4-11.8 53.1s4.9 33.9 11.8 53.1z"/></symbol><symbol id="i-leaf" viewBox="0 0 512 512"><path fill="currentColor" d="M471.3 6.7C477.7 .6 487-1.6 495.6 1.2 505.4 4.5 512 13.7 512 24l0 186.9c0 131.2-108.1 237.1-238.8 237.1-77 0-143.4-49.5-167.5-118.7-35.4 30.8-57.7 76.1-57.7 126.7 0 13.3-10.7 24-24 24S0 469.3 0 456C0 381.1 38.2 315.1 96.1 276.3 131.4 252.7 173.5 240 216 240l80 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-80 0c-39.7 0-77.3 8.8-111 24.5 23.3-70 89.2-120.5 167-120.5 66.4 0 115.8-22.1 148.7-44 19.2-12.8 35.5-28.1 50.7-45.3z"/></symbol><symbol id="i-linkedin" viewBox="0 0 448 512"><path fill="currentColor" d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"/></symbol><symbol id="i-map-marker-alt" viewBox="0 0 384 512"><path fill="currentColor" d="M0 188.6C0 84.4 86 0 192 0S384 84.4 384 188.6c0 119.3-120.2 262.3-170.4 316.8-11.8 12.8-31.5 12.8-43.3 0-50.2-54.5-170.4-197.5-170.4-316.8zM192 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128z"/></symbol><symbol id="i-robot" viewBox="0 0 640 512"><path fill="currentColor" d="M352 0c0-17.7-14.3-32-32-32S288-17.7 288 0l0 64-96 0c-53 0-96 43-96 96l0 224c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-224c0-53-43-96-96-96l-96 0 0-64zM160 368c0-13.3 10.7-24 24-24l32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0c-13.3 0-24-10.7-24-24zm120 0c0-13.3 10.7-24 24-24l32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0c-13.3 0-24-10.7-24-24zm120 0c0-13.3 10.7-24 24-24l32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0c-13.3 0-24-10.7-24-24zM224 176a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm144 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM64 224c0-17.7-14.3-32-32-32S0 206.3 0 224l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96zm544-32c-17.7 0-32 14.3-32 32l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32z"/></symbol><symbol id="i-scroll" viewBox="0 0 576 512"><path fill="currentColor" d="M0 112C0 70.5 31.6 36.4 72 32.4l0-.4 280 0c53 0 96 43 96 96l0 176-176 0c-39.8 0-72 32.2-72 72l0 60c0 24.3-19.7 44-44 44s-44-19.7-44-44l0-228-64 0c-26.5 0-48-21.5-48-48l0-48zM236.8 480c7.1-13.1 11.2-28.1 11.2-44l0-60c0-13.3 10.7-24 24-24l248 0c13.3 0 24 10.7 24 24l0 24c0 44.2-35.8 80-80 80l-227.2 0zM80 80c-17.7 0-32 14.3-32 32l0 48 64 0 0-48c0-17.7-14.3-32-32-32z"/></symbol><symbol id="i-times" viewBox="0 0 384 512"><path fill="currentColor" d="M55.1 73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L147.2 256 9.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192.5 301.3 329.9 438.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.8 256 375.1 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192.5 210.7 55.1 73.4z"/></symbol><symbol id="i-user" viewBox="0 0 448 512"><path fill="currentColor" d="M224 248a120 120 0 1 0 0-240 120 120 0 1 0 0 240zm-29.7 56C95.8 304 16 383.8 16 482.3 16 498.7 29.3 512 45.7 512l356.6 0c16.4 0 29.7-13.3 29.7-29.7 0-98.5-79.8-178.3-178.3-178.3l-59.4 0z"/></symbol><symbol id="i-volume-high" viewBox="0 0 640 512"><path fill="currentColor" d="M533.6 32.5c-10.3-8.4-25.4-6.8-33.8 3.5s-6.8 25.4 3.5 33.8C557.5 113.8 592 180.8 592 256s-34.5 142.2-88.7 186.3c-10.3 8.4-11.8 23.5-3.5 33.8s23.5 11.8 33.8 3.5C598.5 426.7 640 346.2 640 256S598.5 85.2 533.6 32.5zM473.1 107c-10.3-8.4-25.4-6.8-33.8 3.5s-6.8 25.4 3.5 33.8C475.3 170.7 496 210.9 496 256s-20.7 85.3-53.2 111.8c-10.3 8.4-11.8 23.5-3.5 33.8s23.5 11.8 33.8 3.5c43.2-35.2 70.9-88.9 70.9-149s-27.7-113.8-70.9-149zm-60.5 74.5c-10.3-8.4-25.4-6.8-33.8 3.5s-6.8 25.4 3.5 33.8C393.1 227.6 400 241 400 256s-6.9 28.4-17.7 37.3c-10.3 8.4-11.8 23.5-3.5 33.8s23.5 11.8 33.8 3.5C434.1 312.9 448 286.1 448 256s-13.9-56.9-35.4-74.5zM80 352l48 0 134.1 119.2c6.4 5.7 14.6 8.8 23.1 8.8 19.2 0 34.8-15.6 34.8-34.8l0-378.4c0-19.2-15.6-34.8-34.8-34.8-8.5 0-16.7 3.1-23.1 8.8L128 160 80 160c-26.5 0-48 21.5-48 48l0 96c0 26.5 21.5 48 48 48z"/></symbol><symbol id="i-whatsapp" viewBox="0 0 448 512"><path fill="currentColor" d="M380.9 97.1c-41.9-42-97.7-65.1-157-65.1-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480 117.7 449.1c32.4 17.7 68.9 27 106.1 27l.1 0c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zM325.1 300.5c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z"/></symbol></svg>
+
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo" aria-label="DevRise — página inicial">
+      <span class="dev">Dev</span><span class="rise">Rise</span>
+    </a>
+
+    <nav id="main-navigation" class="nav-links" aria-label="Menu principal">
+      <a href="index.html">Início</a>
+      <a href="index.html#servicos">Serviços</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="projetos.html">Projetos</a>
+      <a href="contato.html" class="btn-nav">Contato</a>
+    </nav>
+
+    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-navigation">
+      <i class="fas fa-bars" aria-hidden="true"><svg><use href="#i-bars"></use></svg></i>
+    </button>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <article class="case">
+    <header class="case-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Você está em">
+          <a href="projetos.html">Projetos</a> <span aria-hidden="true">/</span> <a href="projetos.html?filter=jogo">Jogos</a> <span aria-hidden="true">/</span> <span aria-current="page">Lenda da Mata</span>
+        </nav>
+
+        <span class="tag jogo">Jogo · Estudo de caso</span>
+        <h1>Lenda da Mata</h1>
+        <p class="case-lead">
+          RPG por turnos para navegador, em português, inspirado no folclore brasileiro.
+          O jogador enfrenta criaturas como o Saci, o Curupira e a Iara em batalhas estratégicas.
+        </p>
+
+        <ul class="card-tech">
+          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>localStorage</li><li>Web Audio API</li>
+        </ul>
+
+        <div class="case-actions">
+          <!-- Quando publicar o jogo (ex.: GitHub Pages), coloque o link aqui e apague o atributo hidden -->
+          <a href="#" class="btn btn-primary" target="_blank" rel="noopener noreferrer" hidden><i class="fas fa-gamepad" aria-hidden="true"><svg><use href="#i-gamepad"></use></svg></i> Jogar online</a>
+          <!-- Troque pelo link do repositório do jogo -->
+          <a href="https://github.com/Rot498" class="btn btn-outline" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"><svg><use href="#i-github"></use></svg></i> Ver no GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Troque a capa por um print do jogo:
+           <img src="img/lenda-da-mata.webp" alt="Tela de batalha do Lenda da Mata" width="1200" height="675"> -->
+      <div class="case-cover cover cover-jogo"><i class="fas fa-leaf" aria-hidden="true"><svg><use href="#i-leaf"></use></svg></i><span>Lenda da Mata</span></div>
+
+      <div class="case-grid">
+        <div class="case-main">
+          <section>
+            <h2>Sobre o projeto</h2>
+            <p>
+              Um RPG que troca os monstros tradicionais de fantasia por personagens do folclore
+              brasileiro. Tudo roda direto no navegador,
+              sem instalar nada, e foi feito com HTML, CSS e JavaScript puro, sem frameworks
+              e organizado em arquivos separados.
+            </p>
+          </section>
+
+          <section>
+            <h2>Funcionalidades</h2>
+            <ul class="feature-list">
+              <li><i class="fas fa-khanda" aria-hidden="true"><svg><use href="#i-khanda"></use></svg></i><div><h3>Batalhas por turnos</h3><p>Combate estratégico contra criaturas do folclore, como Saci, Curupira e Iara.</p></div></li>
+              <li><i class="fas fa-fire" aria-hidden="true"><svg><use href="#i-fire"></use></svg></i><div><h3>Fraquezas elementais</h3><p>As criaturas têm fraquezas a certos elementos, o que torna a escolha do ataque parte da estratégia.</p></div></li>
+              <li><i class="fas fa-bolt" aria-hidden="true"><svg><use href="#i-bolt"></use></svg></i><div><h3>Efeitos de status</h3><p>Efeitos de status que alteram o andamento da batalha.</p></div></li>
+              <li><i class="fas fa-floppy-disk" aria-hidden="true"><svg><use href="#i-floppy-disk"></use></svg></i><div><h3>Salvar e carregar</h3><p>O progresso fica salvo no navegador com localStorage, então dá para continuar depois.</p></div></li>
+              <li><i class="fas fa-volume-high" aria-hidden="true"><svg><use href="#i-volume-high"></use></svg></i><div><h3>Efeitos sonoros</h3><p>Sons do jogo feitos com a Web Audio API.</p></div></li>
+              <li><i class="fas fa-robot" aria-hidden="true"><svg><use href="#i-robot"></use></svg></i><div><h3>Batalha automática</h3><p>Modo em que os turnos são jogados automaticamente.</p></div></li>
+              <li><i class="fas fa-scroll" aria-hidden="true"><svg><use href="#i-scroll"></use></svg></i><div><h3>Missões secundárias</h3><p>Objetivos extras além da história principal.</p></div></li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>Desafios técnicos</h2>
+            <p>
+              O principal desafio foi organizar o <strong>estado do jogo</strong>: vida, turnos, efeitos ativos
+              e missões precisam ficar sincronizados com a tela e, ao mesmo tempo, poder ser
+              salvos e restaurados pelo localStorage. Somar sistemas como fraquezas elementais e efeitos de status
+              também exigiu cuidado para que as regras de batalha continuassem previsíveis e fáceis de ampliar.
+            </p>
+          </section>
+
+          <!-- Sugestão: adicione aqui uma seção "O que aprendi" com as suas palavras
+               e uma galeria com 2 ou 3 prints do jogo. -->
+        </div>
+
+        <aside class="case-side" aria-label="Ficha do projeto">
+          <dl>
+            <div><dt>Tipo</dt><dd>Jogo para navegador</dd></div>
+            <div><dt>Gênero</dt><dd>RPG por turnos</dd></div>
+            <div><dt>Tema</dt><dd>Folclore brasileiro</dd></div>
+            <div><dt>Idioma</dt><dd>Português</dd></div>
+            <div><dt>Stack</dt><dd>HTML, CSS, JavaScript</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <nav class="case-nav" aria-label="Outros projetos">
+        <a href="projetos.html" class="btn btn-outline"><i class="fas fa-arrow-left" aria-hidden="true"><svg><use href="#i-arrow-left"></use></svg></i> Todos os projetos</a>
+        <a href="contato.html" class="btn btn-primary">Quero um projeto assim <i class="fas fa-arrow-right" aria-hidden="true"><svg><use href="#i-arrow-right"></use></svg></i></a>
+      </nav>
+    </div>
+  </article>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div>
+        <a href="index.html" class="logo" aria-label="DevRise — página inicial">
+          <span class="dev">Dev</span><span class="rise">Rise</span>
+        </a>
+        <p>Sites, sistemas, dashboards e aplicativos sob medida para tirar a sua ideia do papel.</p>
+      </div>
+
+      <div>
+        <h2>Navegação</h2>
+        <ul>
+          <li><a href="index.html"><i class="fas fa-home" aria-hidden="true"><svg><use href="#i-home"></use></svg></i> Início</a></li>
+          <li><a href="index.html#servicos"><i class="fas fa-cog" aria-hidden="true"><svg><use href="#i-cog"></use></svg></i> Serviços</a></li>
+          <li><a href="sobre.html"><i class="fas fa-user" aria-hidden="true"><svg><use href="#i-user"></use></svg></i> Sobre</a></li>
+          <li><a href="projetos.html"><i class="fas fa-folder" aria-hidden="true"><svg><use href="#i-folder"></use></svg></i> Projetos</a></li>
+          <li><a href="contato.html"><i class="fas fa-envelope" aria-hidden="true"><svg><use href="#i-envelope"></use></svg></i> Contato</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Contato</h2>
+        <ul>
+          <li><a href="mailto:devrise777@gmail.com"><i class="fas fa-envelope" aria-hidden="true"><svg><use href="#i-envelope"></use></svg></i> devrise777@gmail.com</a></li>
+          <li><a href="https://wa.me/5511954688500?text=Ol%C3%A1%2C%20vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento!" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"><svg><use href="#i-whatsapp"></use></svg></i> (11) 95468-8500</a></li>
+          <li><span><i class="fas fa-map-marker-alt" aria-hidden="true"><svg><use href="#i-map-marker-alt"></use></svg></i> São Paulo, SP</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Redes</h2>
+        <ul>
+          <li><a href="https://github.com/Rot498" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"><svg><use href="#i-github"></use></svg></i> GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/robert-oliveira-a7389532a/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"><svg><use href="#i-linkedin"></use></svg></i> LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/devi.rise/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" aria-hidden="true"><svg><use href="#i-instagram"></use></svg></i> Instagram</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span class="current-year">2026</span> DevRise · Robert Oliveira. Todos os direitos reservados.</span>
+      <span>Feito com HTML, CSS e JavaScript</span>
+    </div>
+  </div>
+</footer>
+
+<aside aria-label="Atalho para WhatsApp">
+<a href="https://wa.me/5511954688500?text=Ol%C3%A1%2C%20vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento!" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp">
+  <i class="fab fa-whatsapp" aria-hidden="true"><svg><use href="#i-whatsapp"></use></svg></i>
+</a>
+</aside>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
