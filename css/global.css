@@ -127,17 +127,25 @@ h1, h2 {
   inset: 0 0 auto 0;
   height: var(--nav-height);
   z-index: 1000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  transition: box-shadow 0.3s;
+}
+
+/* O desfoque fica num pseudo-elemento: se ficasse na própria .navbar,
+   o menu mobile (position: fixed) ficaria preso dentro da barra. */
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: rgba(5, 5, 16, 0.8);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  transition: background 0.3s, box-shadow 0.3s;
+  transition: background 0.3s;
 }
 
-.navbar.scrolled {
-  background: rgba(5, 5, 16, 0.95);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
-}
+.navbar.scrolled { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35); }
+.navbar.scrolled::before { background: rgba(5, 5, 16, 0.95); }
 
 .navbar-inner {
   max-width: var(--container);
@@ -417,20 +425,55 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .nav-links {
     position: fixed;
     inset: 0;
+    height: 100vh;
+    height: 100dvh;
     flex-direction: column;
+    align-items: stretch;
     justify-content: center;
-    gap: 28px;
-    background: rgba(5, 5, 16, 0.98);
+    gap: 6px;
+    padding: calc(var(--nav-height) + 20px) 32px 40px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.25), transparent 60%),
+      #05050f;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.25s, visibility 0.25s;
+    transition: opacity 0.3s, visibility 0.3s;
     z-index: 1001;
+    overflow-y: auto;
   }
 
   .nav-links.open { opacity: 1; visibility: visible; }
 
-  .nav-links a { font-size: 20px; color: #fff; }
-  .btn-nav { padding: 12px 32px; }
+  .nav-links a {
+    font-family: var(--font-title);
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.35s, transform 0.35s, color 0.2s;
+  }
+
+  .nav-links.open a { opacity: 1; transform: none; }
+  .nav-links.open a:nth-child(2) { transition-delay: 0.05s; }
+  .nav-links.open a:nth-child(3) { transition-delay: 0.1s; }
+  .nav-links.open a:nth-child(4) { transition-delay: 0.15s; }
+  .nav-links.open a:nth-child(5) { transition-delay: 0.2s; }
+
+  .nav-links a:not(.btn-nav)::after { display: none; }
+  .nav-links a[aria-current="page"] { color: var(--purple-light); }
+
+  .nav-links .btn-nav {
+    margin-top: 22px;
+    padding: 16px;
+    border-bottom: 0;
+    border-radius: 14px;
+    font-family: var(--font-body);
+    font-size: 18px;
+  }
 
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
 }
